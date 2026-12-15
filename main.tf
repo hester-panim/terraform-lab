@@ -66,6 +66,30 @@ resource "aws_subnet" "terraform_lab" {
 }
 
 
+# EC2 Security Group
+resource "aws_security_group" "terraform_lab" {
+  name        = "terraform-lab-sg"
+  description = "Security group for Terraform Lab EC2"
+  vpc_id      = aws_vpc.terraform_lab.id
+
+  # No inbound rules for this initial configuration
+
+  # Allow outbound traffic
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    Name        = "Terraform Lab Security Group"
+    Environment = var.environment
+  }
+}
+
+
+
 
 
 
