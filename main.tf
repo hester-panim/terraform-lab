@@ -41,6 +41,32 @@ resource "aws_s3_bucket_versioning" "terraform_lab" {
   }
 }
 
+# VPC
+resource "aws_vpc" "terraform_lab" {
+  cidr_block           = "10.0.0.0/16"
+  enable_dns_support   = true
+  enable_dns_hostnames = true
+
+  tags = {
+    Name        = "Terraform Lab VPC"
+    Environment = var.environment
+  }
+}
+
+# Subnet
+resource "aws_subnet" "terraform_lab" {
+  vpc_id            = aws_vpc.terraform_lab.id
+  cidr_block        = "10.0.1.0/24"
+  availability_zone = "us-east-1a"
+
+  tags = {
+    Name        = "Terraform Lab Subnet"
+    Environment = var.environment
+  }
+}
+
+
+
 
 
 
