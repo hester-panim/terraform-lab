@@ -1,0 +1,6 @@
+# Keep original Checkov report private
+checkov-before.json
+
+# Python cache files
+__pycache__/
+*.pyc
